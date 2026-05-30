@@ -1,0 +1,29 @@
+[project]
+name = "notifykit"
+version = "0.1.0"
+description = "A small, channel-agnostic notifications toolkit: send notifications to webhooks, the console, or custom channels through one Notifier."
+readme = "README.md"
+authors = [
+    { name = "mahiprime2001", email = "tarunmatta5669@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "apikit",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+# Webhook delivery rides on the apikit engine part (retries/timeout for free).
+[tool.uv.sources]
+apikit = { git = "https://github.com/ifleonlabs/apikit" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/notifykit"]
