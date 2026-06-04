@@ -13,8 +13,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0.0",
-    "httpx>=0.27.0",
+    "pytest>=9.0.3",
+    "httpx>=0.28.1",
 ]
 
 # Webhook delivery rides on the apikit engine part (retries/timeout for free).
